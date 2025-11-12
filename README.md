@@ -159,3 +159,5 @@ server:
   - prometheus.yml
   - docker-compose.yml
   - Grafana dashboards JSON files
+Appache BenchMark
+  \httpd-2.4.65-250724-Win64-VS17\Apache24\bin>ab -n 10000000 -c 50 -p data.json -T "application/json" http://localhost:8080/api/notifications
