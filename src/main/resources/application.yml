@@ -1,0 +1,46 @@
+grpc:
+  server:
+    port: 9095
+
+server:
+  port: 8080
+
+spring:
+  grpc:
+    server:
+      enabled: true
+  application:
+    name: springboot-grpc-traps-service-server
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/mydb
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    export:
+      prometheus:
+        enabled: true
+    enable:
+      all: true
+
+logging:
+  level:
+    root: INFO
+    io.grpc: DEBUG
+    org.springframework.grpc: DEBUG
+    org.mongodb.driver: INFO
+  file:
+    name: logs/traps-service.log
